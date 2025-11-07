@@ -1,23 +1,26 @@
 <!DOCTYPE html>
 <html lang="pl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>APLIKACJA POGODOWA</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
     <header>
         <h1>APLIKACJA POGODOWA</h1>
     </header>
-    <main>  
+    <main>
         <section class="weather">
             <section class="search">
-                <input type="text" placeholder="podaj nazwę miasta bracie!">
+                <input type="text" placeholder="podaj nazwę miasta">
                 <button>sprawdź pogodę</button>
                 <p class="error_msg"></p>
             </section>
             <section class="weather_info"></section>
-                <h2 class="city_name"></h2>
+            <h2 class="city_name"></h2>
             <div class="weather_img_and_temp">
                 <div>
                     <img src="" alt="" class="weather_img">
@@ -35,7 +38,7 @@
                 <p>Zachmurzenie: <span class="clouds"></span></p>
             </div>
         </section>
-        <section class="pollution"> 
+        <section class="pollution">
             <h3>ZANIECZYSZCZENIE POWIETRZA</h3>
             <div>
                 <img src="img/pm.png" alt="" class="img_pollution">
@@ -52,4 +55,5 @@
 
     <script src="./main.js"></script>
 </body>
+
 </html>

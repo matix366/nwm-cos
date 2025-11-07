@@ -15,24 +15,25 @@ const pollutionImg = document.querySelector('img.img_pollution');
 const pollutionValue = document.querySelector('p.value');
 
 const APIinfo = {
-    link : 'https://api.openweathermap.org/data/2.5/weather?q=',
-    key : '&appid=94cb11adeebd5a5f6d0519c4ba740314',
-    units : '&units=metric',
-    lang : '&lang=pl'
+    link: 'https://api.openweathermap.org/data/2.5/weather?q=',
+    key: '&appid=94cb11adeebd5a5f6d0519c4ba740314',
+    units: '&units=metric',
+    lang: '&lang=pl'
 };
 
 
-function getWeather () {
+function getWeather() {
     APIcity = input.value || 'Tokyo';
     apiURL = `${APIinfo.link}${APIcity}${APIinfo.key}${APIinfo.units}${APIinfo.lang}`;
 
-    axios.get(apiURL).then((response) =>{
-       // console.log(response.data);
+    axios.get(apiURL).then((response) => {
+        // console.log(response.data);
 
         cityName.textContent = `${response.data.name}, ${response.data.sys.country}`;
         weatherImg.src = `https://openweathermap.org/img/wn/${response.data.weather[0].icon}@2x.png`;
         temp.textContent = `${Math.round(response.data.main.temp)}°C`;
         weatherDesc.textContent = `${response.data.weather[0].description}`;
+        weatherDesc.classList.add('description-red');
         feelsLike.textContent = `${Math.round(response.data.main.feels_like)}°C`;
         preesure.textContent = `${response.data.main.pressure}hPa`;
         humidity.textContent = `${response.data.main.humidity}%`;
@@ -41,7 +42,7 @@ function getWeather () {
         clouds.textContent = `${response.data.clouds.all}%`;
         errorMsg.textContent = '';
         apiURLpollution = `http://api.openweathermap.org/data/2.5/air_pollution?lat=${response.data.coord.lat}&lon=${response.data.coord.lon}${APIinfo.key}`;
-        
+
         axios.get(apiURLpollution).then((res) => {
             console.log(res);
             pollutionValue.textContent = `${res.data.list[0].components.pm2_5}`;
@@ -68,7 +69,7 @@ function getWeather () {
         [cityName, temp, weatherDesc, feelsLike, humidity, pressure, visibility, clouds, windSpeed].forEach((el) => {
             el.textContent = '';
         }
-            
+
         )
         weatherImg.src = '';
 
@@ -78,7 +79,7 @@ function getWeather () {
 
 }
 
-function getWeatherByEnter (e){
+function getWeatherByEnter(e) {
     if (e.key === 'Enter')
         getWeather();
 }
